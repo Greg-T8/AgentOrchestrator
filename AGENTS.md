@@ -4,7 +4,7 @@ A public trial of agent orchestration tools: Hermes Agent, T3 Code, and other ca
 
 ## Publishing
 
-This repository is public, and so is everything attached to it: files, commit messages, branch names, issues, and comments. Publish what would fit a blog post about the setup: product names, architecture, decisions, VM numbers, job IDs, and versions. Keep out anything that helps someone reach or sign in to the setup: IP addresses, real hostnames and domains, ports, SSH configuration and aliases, usernames and home-directory paths, account emails, Telegram chat or bot IDs, tokens and credentials, and screenshots that show any of these. Link to files in this repository rather than to private documents.
+This repository is public, and so is everything attached to it: files, commit messages, branch names, issues, and comments. Publish what would fit a blog post about the setup: product names, architecture, decisions, VM numbers, job IDs, and versions. Keep out anything that helps someone reach or sign in to the setup: IP addresses, real hostnames and domains, ports, SSH configuration and aliases, usernames and home-directory paths, account emails, Telegram chat or bot IDs, tokens and credentials, and screenshots that show any of these. Commits carry the owner's configured Git identity as their author; keep the address itself out of file contents, branch names, issues, and comments. Link to files in this repository rather than to private documents.
 
 ## GitHub account
 
