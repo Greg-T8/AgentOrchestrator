@@ -1,0 +1,87 @@
+# Agent Orchestration
+
+The shared vocabulary for coordinating AI agents through approved, evidence-backed tasks, and for the trial that evaluates the tools that do it.
+
+## Coordination
+
+**Orchestration platform**:
+The persistent coordination layer that manages scheduled work, **task ownership**, and **approval gates**.
+
+**Task owner**:
+The **orchestration platform** that maintains the authoritative record of a delegated task's lifecycle and acceptance status.
+
+**Coding execution layer**:
+The layer that performs bounded software development tasks within an approved scope.
+
+**Specialist profile**:
+A distinct agent identity with a defined domain of expertise and operating scope. It is not itself a security boundary.
+
+## Tasks and approval
+
+**Task handoff contract**:
+The execution-independent specification of an approved delegated task, including its scope and acceptance criteria.
+
+**Approved specification revision**:
+The version of a **task handoff contract**'s specification that an execution approval references.
+
+**Material scope change**:
+A change to an approved **task handoff contract** that alters its authorized scope, tools, sources, or acceptance criteria.
+
+**Approval gate**:
+A point at which the human owner must authorize a specified action before work proceeds.
+_Avoid_: sign-off
+
+**Readiness gate**:
+An evidence-based prerequisite that must pass before a dependent activity can proceed. Unlike an **approval gate**, it establishes readiness rather than authorization.
+
+**Manual handoff**:
+The transfer of an approved task to a **coding execution layer** by the human owner rather than through automated dispatch.
+
+**Worker result**:
+An execution outcome and its associated **source evidence**, distinct from **human acceptance**.
+
+**Human acceptance**:
+The human owner's confirmation that a task meets its acceptance criteria and may be closed.
+_Avoid_: done, complete (for a worker's own report)
+
+**Execution reconciliation**:
+Verification of the final state and affected artifacts of a prior execution before continuing or retrying.
+
+**Source evidence**:
+The original artifacts and records that support a **worker result**, distinct from references and acceptance status.
+
+## Data
+
+**Data boundary**:
+The set of information classes permitted within the orchestration environment.
+
+**Approved source**:
+An information source explicitly authorized for a task or **specialist profile**.
+
+**Unclassified information**:
+Information whose eligibility under the **data boundary** has not been determined.
+
+## Skills
+
+**Shared skill**:
+A reusable capability approved for use across one or more agent platforms.
+
+**Operational skill release**:
+An approved, versioned collection of **shared skills** available to an operational agent.
+
+**Skill distribution**:
+The process of making an approved **shared skill** available to a target agent platform.
+
+**Platform qualification**:
+Evidence that a specific skill release meets the acceptance criteria for a particular agent platform.
+
+## Delivery
+
+**Orchestration pilot**:
+A bounded demonstration of the coordination and execution workflow. It ends with **human acceptance** and a handoff to application delivery.
+
+**Application delivery plan**:
+The authoritative plan for implementing a specific application, separate from the **orchestration pilot**.
+
+**Module suitability assessment**:
+An evidence-based assessment of whether an infrastructure module meets the application's requirements.
