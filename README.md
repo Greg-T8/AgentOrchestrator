@@ -11,6 +11,7 @@ A public trial of agent orchestration tools. I'm kicking the tires on [Hermes Ag
 ## Where to look
 
 - [The map](https://github.com/Greg-T8/AgentOrchestrator/issues?q=label%3Awayfinder%3Amap): the route to the pilot, the decisions made so far, and what is still open.
+- [The project board](https://github.com/users/Greg-T8/projects/8): every ticket by status, area, and dependency.
 - [GLOSSARY.md](GLOSSARY.md): the project vocabulary.
 - [docs/adr/](docs/adr/): architecture decision records.
 

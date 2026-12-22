@@ -27,3 +27,7 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 ## Execution tasks
 
 How an issue carries a delegated task's **task handoff contract** and lifecycle (approval, execution, review, **human acceptance**, failure) is an open decision on the map. Until it is settled, open no execution-task issues.
+
+## Views
+
+Saved issue searches, the project board, and how to keep the project in step with issues: [tracker-views.md](tracker-views.md).
