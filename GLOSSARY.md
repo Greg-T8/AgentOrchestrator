@@ -5,10 +5,11 @@ The shared vocabulary for coordinating AI agents through approved, evidence-back
 ## Coordination
 
 **Orchestration platform**:
-The persistent coordination layer that manages scheduled work, **task ownership**, and **approval gates**.
+The persistent coordination layer that runs scheduled work, memory, and messaging.
 
 **Task owner**:
-The **orchestration platform** that maintains the authoritative record of a delegated task's lifecycle and acceptance status.
+The system of record for a delegated task's identity, approval status, lifecycle, and **human acceptance**. It is public and separate from both the **orchestration platform** and the **coding execution layer**.
+_Avoid_: board, tracker
 
 **Coding execution layer**:
 The layer that performs bounded software development tasks within an approved scope.
@@ -77,8 +78,16 @@ Evidence that a specific skill release meets the acceptance criteria for a parti
 
 ## Delivery
 
+**Trial**:
+This whole effort: a public, hands-on evaluation of candidate orchestration tools, which ends at the **orchestration pilot**.
+_Avoid_: pilot (for the whole effort), proof of concept
+
 **Orchestration pilot**:
-A bounded demonstration of the coordination and execution workflow. It ends with **human acceptance** and a handoff to application delivery.
+A bounded demonstration of the coordination and execution workflow on one application task. It ends with **human acceptance** and a handoff to application delivery.
+_Avoid_: trial
+
+**Baseline run**:
+The **orchestration pilot** task carried out by the **orchestration platform** acting as its own coder, without a separate **coding execution layer**, so that layer's contribution can be measured.
 
 **Application delivery plan**:
 The authoritative plan for implementing a specific application, separate from the **orchestration pilot**.
