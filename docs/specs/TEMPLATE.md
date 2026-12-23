@@ -25,13 +25,14 @@ This file is public; follow the publishing rule in AGENTS.md.
 
 - **Repository:** <owner/name>
 - **Base commit:** <full SHA>
-- **Isolation:** <how the working directory is kept separate, for example a new worktree per run>
+- **Isolation:** <how the working directory is kept separate, for example a new clone per run holding only the base branch>
 
 ## Permitted tools and sources
 
 - **Tools:** <what the worker may use>
 - **Approved sources:** <what the worker may read>
 - **Network access:** <none, or the permitted destinations>
+- **Off limits:** <for a task with more than one run: the other runs' branches, pull requests, and issues>
 
 ## Acceptance criteria
 
