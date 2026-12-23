@@ -24,13 +24,23 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 - **Claim**: `gh issue edit <n> --add-assignee @me`, the session's first write.
 - **Resolve**: `gh issue comment <n> --body "<answer>"`, then `gh issue close <n>`, then append a context pointer (gist and link) to the map's Decisions so far.
 
+## Workflow skills
+
+How `to-spec`, `to-tickets`, `implement-spec`, and `implement` work with this tracker. Which skills run where is in [workflow-skills.md](workflow-skills.md).
+
+- **Publishing a spec** (`to-spec`): write the contract to `docs/specs/<task-slug>/spec.md` from [TEMPLATE.md](../specs/TEMPLATE.md), then create the task issue with a short summary and a link. Do not put the spec in the issue body.
+- **Publishing tickets** (`to-tickets`): use the local-file ticket format, one file per ticket, at `docs/specs/<task-slug>/tickets/<NN>-<slug>.md`. Do not create GitHub issues for them.
+- **Approval**: do not apply a `ready-for-agent` label. A `Status: ready-for-agent` line in a ticket file is part of the format and approves nothing; only the approval comment does.
+- **Resolving a ticket** (`implement-spec`, `implement`): comment on the run's issue with the ticket and its commits. Leave the ticket file unchanged and every issue open.
+- **Finishing**: end the run as its contract says, and leave closing to the human owner.
+
 ## Execution tasks
 
 How an issue carries a delegated task from contract to **human acceptance** ([ADR 0011](../adr/0011-run-lifecycle-on-issues.md)).
 
 ### Contract and approval
 
-- The **task handoff contract** is a file in `docs/specs/`, copied from [TEMPLATE.md](../specs/TEMPLATE.md) with every section filled in. The task issue holds a short summary and a link to it.
+- The **task handoff contract** is a file, `docs/specs/<task-slug>/spec.md`, in the format of [TEMPLATE.md](../specs/TEMPLATE.md) with every section filled in. Its **tickets** are files beside it, in `docs/specs/<task-slug>/tickets/`. The task issue holds a short summary and a link to the contract.
 - The **approved specification revision** is a full commit SHA in this repository.
 - Approval is a comment on the task issue, `Approve <full SHA>`, and counts only from `Greg-T8`. The `approved` label is a view of that comment; if they disagree, the comment wins.
 - An approval comment counts only if it has never been edited. Any edit, including the human owner's, voids it, and a new comment is needed. Check with `gh issue view <n> --json comments`: `includesCreatedEdit` must be `false`.

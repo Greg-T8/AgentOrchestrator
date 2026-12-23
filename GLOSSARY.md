@@ -42,6 +42,10 @@ The transfer of an approved task to a **coding execution layer** by the human ow
 One attempt to carry out an approved task against a single **approved specification revision**. Rework continues the same run; a retry after a failure is a new one.
 _Avoid_: job, attempt
 
+**Ticket**:
+One independently verifiable slice of an approved task, fixed by the **approved specification revision** and worked within a **run**. A question on the planning map is a decision ticket instead.
+_Avoid_: subtask, issue (for a slice of a task)
+
 **Worker result**:
 An execution outcome and its associated **source evidence**, distinct from **human acceptance**.
 
@@ -72,13 +76,20 @@ Information whose eligibility under the **data boundary** has not been determine
 A reusable capability approved for use across one or more agent platforms.
 
 **Operational skill release**:
-An approved, versioned collection of **shared skills** available to an operational agent.
+An approved, versioned collection of **shared skills** that the human owner writes or modifies, available to an operational agent.
+
+**Run skill set**:
+The unmodified third-party **shared skills** a worker uses inside a **run**, identified by the upstream commit recorded on that run.
 
 **Skill distribution**:
 The process of making an approved **shared skill** available to a target agent platform.
 
 **Platform qualification**:
-Evidence that a specific skill release meets the acceptance criteria for a particular agent platform.
+Evidence that a specific **operational skill release** or **run skill set** meets the acceptance criteria for a particular agent platform.
+
+**Practice task**:
+A small task in a throwaway repository that provides **platform qualification** for a **run skill set** before the **orchestration pilot**.
+_Avoid_: canary, pilot
 
 ## Delivery
 
