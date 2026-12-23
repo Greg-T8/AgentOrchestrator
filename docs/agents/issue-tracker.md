@@ -69,6 +69,14 @@ Hermes acts on issues as its own GitHub App ([ADR 0013](../adr/0013-hermes-githu
 - The baseline run uses only branches under `baseline/` in `Greg-T8/NewsAggregator`. Its **worker result** names the pull request and the full SHA of its head commit.
 - The human owner unsuspends the push app as part of starting the baseline run and suspends it once the first worker result is posted. It is unsuspended again only for rework, a replacement run, or the baseline path's **interruption drill**.
 
+### T3 Code's access
+
+T3 Code pushes its run's code as its own GitHub App, from its own VM ([ADR 0019](../adr/0019-t3-code-vm-with-its-own-push-app.md)). It cannot write to issues in this repository; Hermes reports for it.
+
+- The T3 Code run uses only branches under `t3/` in `Greg-T8/NewsAggregator`. Its **worker result** names the pull request and the full SHA of its head commit.
+- The human owner unsuspends the app as part of starting the T3 Code run, after suspending the baseline push app, and suspends it once the first worker result is posted. It is unsuspended again only for rework, a replacement run, or the T3 Code path's interruption drill. The two push apps are never active together during a run.
+- If its GitHub access fails during the run, T3 Code stops. It never falls back to another credential, and nobody signs in to GitHub as `Greg-T8` on its VM.
+
 ### Rework, contract changes, and failure
 
 - **Rework**: the contract is unchanged. The same run continues under the same approval.
