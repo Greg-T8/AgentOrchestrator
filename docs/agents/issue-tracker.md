@@ -26,7 +26,40 @@ Used by `/wayfinder`. The **map** is a single issue with **child** issues as tic
 
 ## Execution tasks
 
-How an issue carries a delegated task's **task handoff contract** and lifecycle (approval, execution, review, **human acceptance**, failure) is an open decision on the map. Until it is settled, open no execution-task issues.
+How an issue carries a delegated task from contract to **human acceptance** ([ADR 0011](../adr/0011-run-lifecycle-on-issues.md)).
+
+### Contract and approval
+
+- The **task handoff contract** is a file in `docs/specs/`, copied from [TEMPLATE.md](../specs/TEMPLATE.md) with every section filled in. The task issue holds a short summary and a link to it.
+- The **approved specification revision** is a full commit SHA in this repository.
+- Approval is a comment on the task issue, `Approve <full SHA>`, and counts only from `Greg-T8`. The `approved` label is a view of that comment; if they disagree, the comment wins.
+- Agents never post an approval, close a **run** or task, or act as `Greg-T8` to do either, unless the human owner tells them to in that session.
+
+### Runs
+
+- Each pilot run is a sub-issue of the task issue, naming the coding tool and the SHA it uses. A task that runs only once is tracked on its own issue, without a sub-issue.
+- The human owner starts each run. Before any work, including handing it to T3 Code, Hermes confirms that an approval exists for the exact SHA and refuses to start without one.
+- An open run carries exactly one stage label, and every change of label comes with a short comment.
+
+| Label | Meaning | Set by |
+| --- | --- | --- |
+| `run:ready` | Created, waiting for the human owner to start it | Human owner, or an agent working for them |
+| `run:active` | Work in progress | Hermes |
+| `run:review` | **Worker result** and **source evidence** posted, waiting for the human owner | Hermes |
+| `run:rework` | Sent back with comments | Human owner |
+| `run:failed` | Stopped without a usable result, or in an uncertain state | Hermes or human owner |
+
+### Rework, contract changes, and failure
+
+- **Rework**: the contract is unchanged. The same run continues under the same approval.
+- **Contract change**: any edit a run is to use needs a new approval comment and a new run. In the pilot, both runs are redone on the new SHA.
+- **Failure**: a failed run is never resumed or retried automatically. An **execution reconciliation** comment records the branch, worktree, commits, processes still running, and anything that reached GitHub. The human owner confirms it, closes the run as not planned, and starts a new run if they want one.
+
+### Closing
+
+- Only the human owner closes runs and tasks. **Completed** means accepted; **not planned** means abandoned.
+- The pilot task closes after both runs have ended, with a comment naming the run whose result is kept. If neither run succeeds, it closes as not planned or the contract is revised.
+- The T3 Code go/no-go is recorded separately from the task's acceptance.
 
 ## Views
 

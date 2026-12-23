@@ -38,6 +38,10 @@ An evidence-based prerequisite that must pass before a dependent activity can pr
 **Manual handoff**:
 The transfer of an approved task to a **coding execution layer** by the human owner rather than through automated dispatch.
 
+**Run**:
+One attempt to carry out an approved task against a single **approved specification revision**. Rework continues the same run; a retry after a failure is a new one.
+_Avoid_: job, attempt
+
 **Worker result**:
 An execution outcome and its associated **source evidence**, distinct from **human acceptance**.
 
