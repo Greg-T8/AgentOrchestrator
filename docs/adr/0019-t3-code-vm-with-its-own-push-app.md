@@ -31,4 +31,4 @@ Only one push app is active at a time, except while both are tested before the *
 - If its GitHub access fails during the run, T3 Code stops and never falls back to another credential.
 - Commits carry the app's bot identity as author, never the human owner's. The app and its key are deleted when the trial ends.
 - If the fallback is used, the Azure specialist's isolation test also covers this app's script and key.
-- How Hermes reaches the T3 Code VM, and what else on the private network that VM may reach, are decided separately.
+- How Hermes reaches the T3 Code VM, and what that VM may reach on the private network, are in [ADR 0020](0020-hermes-drives-t3-code-over-mcp-through-an-ssh-tunnel.md).

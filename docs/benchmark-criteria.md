@@ -16,6 +16,8 @@ These criteria freeze when the **baseline run** starts. Any later change means r
 ### Before the baseline run starts
 
 - [ ] The model and reasoning effort are chosen and recorded here.
+- [ ] T3 Code's permission mode is recorded here: Auto, unless the **practice task** shows it needs Full access.
+- [ ] The [connection checks](agents/t3-code-handoff.md#connection-checks) pass.
 - [ ] Hermes and the coding agent T3 Code drives both expose token counts per run, split into input, cached input, and output.
 
 ## Measures

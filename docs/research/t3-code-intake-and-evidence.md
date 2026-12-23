@@ -4,13 +4,15 @@ Research for issue #3. It answers what T3 Code does today, which coding provider
 
 Sources are primary only: the [pingdotgg/t3code](https://github.com/pingdotgg/t3code) repository (docs and source on `main` at commit `fb88a6e90112`, read on 2026-12-22) and its release notes. The latest stable release is **v0.1.17** (2026-12-19); nightly builds (`0.1.18-nightly.*`) ship several times a day. The user docs that matter here (`install.md`, `workflows.md`, `providers-opencode.md`) are identical at the v0.1.17 tag and on `main`; `outside-agents.md` differs only by the newer `t3 thread send --fresh` flag. Where this note cites source code, it describes `main`, which can be ahead of the stable release.
 
+_Corrected 2026-12-23: this note first said that `t3 thread show --json` can read the timeline. In the v0.1.17 source (`apps/server/src/cli/thread.ts`) it returns only thread details, messages, and the last error. Tool calls need `t3_thread_read` over MCP._
+
 ## Summary
 
 - T3 Code is a control plane, not a coding agent. A T3 Code server runs on the machine that holds the code and drives provider CLIs already installed there. Desktop, web, and phone apps are clients of that server.
 - On Windows it runs as a desktop app (`winget`/`scoop`) or a `t3` CLI with a background service. Codex, Claude Code, and OpenCode are all supported providers. The docs list no Windows-specific limits for those three; the only Windows caveat in the provider docs is for Grok Build.
 - There is **no built-in "work this GitHub issue" dispatch**. Work can arrive through five routes: the MCP endpoint (`t3_thread_launch`), the `t3 thread` host CLI, scheduled tasks with a webhook trigger, workflows (Labs) with an issue/PR trigger, and prompt links (which only prefill a draft).
 - The MCP endpoint is Streamable HTTP at `/mcp` on the T3 Code server, secured with PKCE OAuth for outside clients. OAuth needs `https://` or `localhost`, so a client on another machine needs T3 Connect or Tailscale HTTPS; plain-HTTP LAN addresses cannot complete sign-in.
-- Per run, T3 Code records the thread, its runs with status and timestamps, a timeline of messages and tool calls (including command output and exit codes), the worktree path and branch, per-turn diffs, and linked PRs and issues. These are readable live over MCP or `t3 thread show --json`. There is no whole-thread export, so the evidence must be captured while the server still holds it.
+- Per run, T3 Code records the thread, its runs with status and timestamps, a timeline of messages and tool calls (including command output and exit codes), the worktree path and branch, per-turn diffs, and linked PRs and issues. These are readable live over MCP; `t3 thread show --json` gives only thread details and messages. There is no whole-thread export, so the evidence must be captured while the server still holds it.
 
 ## What T3 Code does
 

@@ -19,7 +19,7 @@ Its only credential is a dedicated model-provider key with a low spending limit.
   - It has no `sudo` rights, privileged groups, or Docker socket access.
   - Minting a GitHub token with either app's script, reading either app's private key, and finding a cached token all fail, and `gh` is not signed in.
   - The Azure CLI is missing or signed out, and no Azure login files or `ARM_*` or `AZURE_*` variables exist.
-  - Other users' home directories and process environments are unreadable.
+  - Other users' home directories and process environments are unreadable, including the SSH key and sign-in Hermes uses for T3 Code ([ADR 0020](0020-hermes-drives-t3-code-over-mcp-through-an-ssh-tunnel.md)).
   - The private network and the VM's local services are unreachable, while the main Hermes user can still reach them.
   - Its own model key is the only credential it finds.
 - A decoy credential file that the main Hermes user can read and `azure-iac` cannot shows that the test detects a real difference.

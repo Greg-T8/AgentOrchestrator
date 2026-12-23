@@ -71,7 +71,7 @@ Hermes acts on issues as its own GitHub App ([ADR 0013](../adr/0013-hermes-githu
 
 ### T3 Code's access
 
-T3 Code pushes its run's code as its own GitHub App, from its own VM ([ADR 0019](../adr/0019-t3-code-vm-with-its-own-push-app.md)). It cannot write to issues in this repository; Hermes reports for it.
+T3 Code pushes its run's code as its own GitHub App, from its own VM ([ADR 0019](../adr/0019-t3-code-vm-with-its-own-push-app.md)). It cannot write to issues in this repository; Hermes reports for it. How Hermes hands off, follows, and records the run is in [t3-code-handoff.md](t3-code-handoff.md).
 
 - The T3 Code run uses only branches under `t3/` in `Greg-T8/NewsAggregator`. Its **worker result** names the pull request and the full SHA of its head commit.
 - The human owner unsuspends the app as part of starting the T3 Code run, after suspending the baseline push app, and suspends it once the first worker result is posted. It is unsuspended again only for rework, a replacement run, or the T3 Code path's interruption drill. The two push apps are never active together during a run.
