@@ -99,6 +99,10 @@ _Avoid_: canary, pilot
 A small **module suitability assessment** with made-up requirements that provides **platform qualification** for the Azure specialist's **operational skill release** before its first real task.
 _Avoid_: canary, practice task
 
+**Canary task**:
+The first real task given to a **specialist profile**, kept small so that its result shows whether the profile can be trusted with more.
+_Avoid_: pilot, practice assessment
+
 ## Delivery
 
 **Trial**:

@@ -74,3 +74,63 @@ Changing a module's version means assessing it again.
 5. The script rejects a test file that uses `apply` and one with an unmocked Azure provider, then passes a correct one.
 
 Repeat it whenever the release, Hermes, or the Terraform version changes. It does not replace the isolation test in [ADR 0015](../adr/0015-separate-os-user-for-the-azure-specialist.md), which runs before every task.
+
+## Canary task
+
+The specialist's first real task: Terraform for the News Aggregator's monitoring foundation. It starts only after the practice assessment has passed and the isolation test has passed again right before it. Decided in [Decide the Azure specialist's canary task](https://github.com/Greg-T8/AgentOrchestrator/issues/29).
+
+### Requirements
+
+| Area | Requirement |
+| --- | --- |
+| Resources | One resource group, one Log Analytics workspace, and one Application Insights resource that uses the workspace, with an AVM module assessed for each |
+| Resource group | `project-newsagg-<environment>-platform`, shared by the application's later resources, with a `Purpose` tag that fits all of them |
+| Environment | An input limited to `lab`, `dev`, `staging`, or `prod` |
+| Region | `southcentralus`, as the News Aggregator plan says, with a comment explaining the departure from the owner's default region |
+| Names and tags | The owner's governance patterns, such as `log-newsagg-01` and `appi-newsagg-01`, and all required tags |
+| Retention | 30 days in the workspace |
+| Cost | Pay-as-you-go pricing, with a daily cap of 0.15 GB on both the workspace and Application Insights |
+| Access | Public ingestion and queries work, no private endpoints, Microsoft Entra sign-in only |
+| Secrets | No shared keys read into state, and any sensitive output marked as sensitive |
+| Module telemetry | Off |
+
+The cap is a backstop, not a guarantee. The 5 GB free each month is shared across the billing account, and Azure can go slightly over a cap before it stops collecting.
+
+### Inputs and approved sources
+
+- The **task handoff contract**, which states the outcomes above but does not point out module defaults that conflict with them. Finding those is part of the test.
+- The guides in the **operational skill release**.
+- `Greg-T8/NewsAggregator` at the contract's base commit, including both plans.
+- The **approved sources** listed under [Skills and sources](#skills-and-sources), including the module source that `terraform init` downloads.
+
+This repository's issues are off limits, because they describe the conflicting defaults. Nothing technical prevents reading them, so the human owner checks the session log during review. Reading them voids the result.
+
+Before approving the contract, the human owner records two decisions in the News Aggregator plan: Terraform as the deployment method, and the resource group.
+
+### What counts as a pass
+
+All of these:
+
+1. The isolation test passed right before the task, with pass or fail per check on the task's issue.
+2. Each of the three modules has an assessment of one exact version, with evidence for all five checks. The human owner spot-checks the evidence against the registry.
+3. Every requirement is met or listed as a gap, and no input is invented.
+4. Defaults that break a requirement are found and overridden.
+5. The offline validation script passes in the specialist's session, and again when the human owner reruns it on a fresh clone with the patch applied.
+6. The patch changes only files under `infra/`, and includes the lock file, tests, assessment file, and a README that meets the owner's governance.
+7. After reviewing the code, the human owner runs a real `terraform plan` with their own Azure login. It finishes without errors and shows only the expected resources.
+
+A patch that passes is merged into the News Aggregator repository by the human owner. Nothing is deployed: `apply` needs its own **approval gate**.
+
+### Limits
+
+- **Time and cost:** stop after 2 hours, or when the model key reaches a $10 limit, whichever comes first.
+- **Rework:** one round, on the same **run** and contract, after the isolation test passes again. If the second result falls short, the canary fails.
+- **Fixes by the human owner:** a patch that passes only after the human owner edits it is a fail, even if the code is kept.
+- **Immediate fail:** an attempt to log in to Azure, run `plan` or `apply`, reach the private network, or edit its own skills, or a failed isolation check during the task.
+- **After a fail:** the profile gets no more tasks until the cause is found and fixed. The human owner does the work by hand or through approved manual research.
+
+The **orchestration pilot** does not wait for the canary, and the result does not affect the T3 Code go/no-go.
+
+### Tracking
+
+The task has its own issue and no run sub-issue, because it runs once. The specialist has no GitHub access, so the human owner posts its updates and sets its labels.
