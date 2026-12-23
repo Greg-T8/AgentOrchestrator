@@ -1,0 +1,120 @@
+{
+  "description": "Blank model names, decimals, signs, and values outside the range are errors that fail the load.",
+  "rows": [
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "  "
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "100.0"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "101"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "-60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "0"
+    }
+  ],
+  "expected": {
+    "succeeded": false,
+    "counts": {
+      "read": 8,
+      "loaded": 2,
+      "disabled": 0,
+      "rejected": 6
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "missing-value",
+        "position": 1,
+        "type": "Setting",
+        "identifier": "classification-model",
+        "field": "value"
+      },
+      {
+        "severity": "error",
+        "code": "missing-value",
+        "position": 2,
+        "type": "Setting",
+        "identifier": "deduplication-model",
+        "field": "value"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-number",
+        "position": 5,
+        "type": "Setting",
+        "identifier": "personal-report-threshold",
+        "field": "value"
+      },
+      {
+        "severity": "error",
+        "code": "out-of-range",
+        "position": 6,
+        "type": "Setting",
+        "identifier": "team-report-threshold",
+        "field": "value"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-number",
+        "position": 7,
+        "type": "Setting",
+        "identifier": "personal-report-max-items",
+        "field": "value"
+      },
+      {
+        "severity": "error",
+        "code": "out-of-range",
+        "position": 8,
+        "type": "Setting",
+        "identifier": "team-report-max-items",
+        "field": "value"
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      },
+      {
+        "severity": "warning",
+        "code": "nothing-to-monitor"
+      }
+    ],
+    "profile": null
+  }
+}

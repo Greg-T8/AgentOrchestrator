@@ -1,0 +1,73 @@
+{
+  "description": "One missing setting fails the load; the seven good rows still count as loaded.",
+  "rows": [
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": false,
+    "counts": {
+      "read": 7,
+      "loaded": 7,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "synthesis-model"
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      },
+      {
+        "severity": "warning",
+        "code": "nothing-to-monitor"
+      }
+    ],
+    "profile": null
+  }
+}

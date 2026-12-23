@@ -1,0 +1,276 @@
+{
+  "description": "Types ignore letter case and outer spaces. Identifiers are never corrected. Checks stop at a bad type or identifier.",
+  "rows": [
+    {
+      "type": " setting ",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "SETTING",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    },
+    {
+      "type": "Widget",
+      "identifier": "Bad Identifier",
+      "enabled": "maybe"
+    },
+    {
+      "identifier": "something",
+      "enabled": "Yes"
+    },
+    {
+      "type": "  ",
+      "identifier": "something",
+      "enabled": "Yes"
+    },
+    {
+      "type": "Settings",
+      "identifier": "something",
+      "enabled": "Yes"
+    },
+    {
+      "type": "Setting",
+      "identifier": "",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "  ",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "Synthesis-Model",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": " synthesis-model",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model ",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis--model",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "-synthesis",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis_model",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthésis",
+      "enabled": "maybe"
+    },
+    {
+      "type": "Setting",
+      "enabled": "Yes"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 23,
+      "loaded": 8,
+      "disabled": 0,
+      "rejected": 15
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "unknown-type",
+        "position": 9,
+        "type": "Widget",
+        "identifier": "Bad Identifier",
+        "field": "type"
+      },
+      {
+        "severity": "error",
+        "code": "unknown-type",
+        "position": 10,
+        "identifier": "something",
+        "field": "type"
+      },
+      {
+        "severity": "error",
+        "code": "unknown-type",
+        "position": 11,
+        "identifier": "something",
+        "field": "type"
+      },
+      {
+        "severity": "error",
+        "code": "unknown-type",
+        "position": 12,
+        "type": "Settings",
+        "identifier": "something",
+        "field": "type"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 13,
+        "type": "Setting",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 14,
+        "type": "Setting",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 15,
+        "type": "Setting",
+        "identifier": "Synthesis-Model",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 16,
+        "type": "Setting",
+        "identifier": " synthesis-model",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 17,
+        "type": "Setting",
+        "identifier": "synthesis-model ",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 18,
+        "type": "Setting",
+        "identifier": "synthesis--model",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 19,
+        "type": "Setting",
+        "identifier": "-synthesis",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 20,
+        "type": "Setting",
+        "identifier": "synthesis-",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 21,
+        "type": "Setting",
+        "identifier": "synthesis_model",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 22,
+        "type": "Setting",
+        "identifier": "synthésis",
+        "field": "identifier"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-identifier",
+        "position": 23,
+        "type": "Setting",
+        "field": "identifier"
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      },
+      {
+        "severity": "warning",
+        "code": "nothing-to-monitor"
+      }
+    ],
+    "profile": {
+      "products": [],
+      "topics": [],
+      "authors": [],
+      "sources": [],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

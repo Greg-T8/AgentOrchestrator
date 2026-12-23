@@ -1,0 +1,377 @@
+{
+  "description": "The 12 workbook rows, with two made-up authors in place of real people, load with three sources and all settings. Nothing is reported.",
+  "rows": [
+    {
+      "type": "Product",
+      "identifier": "microsoft-defender-for-cloud",
+      "enabled": "Yes",
+      "name": "Microsoft Defender for Cloud",
+      "aliases": "Defender for Cloud;MDC",
+      "priority": "100"
+    },
+    {
+      "type": "Product",
+      "identifier": "microsoft-entra",
+      "enabled": "Yes",
+      "name": "Microsoft Entra",
+      "aliases": "Entra ID;Microsoft Entra ID;Azure AD",
+      "priority": "100"
+    },
+    {
+      "type": "Product",
+      "identifier": "azure-firewall",
+      "enabled": "Yes",
+      "name": "Azure Firewall",
+      "aliases": "Azure Firewall Premium",
+      "priority": "90"
+    },
+    {
+      "type": "Product",
+      "identifier": "azure-virtual-wan",
+      "enabled": "Yes",
+      "name": "Azure Virtual WAN",
+      "aliases": "Virtual WAN;vWAN",
+      "priority": "90"
+    },
+    {
+      "type": "Topic",
+      "identifier": "security-vulnerabilities",
+      "enabled": "Yes",
+      "name": "Security vulnerabilities",
+      "aliases": "CVE;zero-day;vulnerability;exploit",
+      "priority": "100"
+    },
+    {
+      "type": "Topic",
+      "identifier": "product-releases",
+      "enabled": "Yes",
+      "name": "Product releases",
+      "aliases": "release;GA;generally available;public preview",
+      "priority": "90"
+    },
+    {
+      "type": "Topic",
+      "identifier": "deprecations-and-retirements",
+      "enabled": "Yes",
+      "name": "Deprecations and retirements",
+      "aliases": "retirement;deprecated;end of support;breaking change",
+      "priority": "95"
+    },
+    {
+      "type": "Author",
+      "identifier": "microsoft-azure",
+      "enabled": "Yes",
+      "name": "Microsoft Azure",
+      "organization": "Microsoft",
+      "relationship": "Azure platform; Azure Firewall; Azure Virtual WAN",
+      "sourceType": "Official Microsoft account",
+      "xHandle": "Azure",
+      "blueskyHandle": "azure.microsoft.com",
+      "priority": "100"
+    },
+    {
+      "type": "Author",
+      "identifier": "microsoft-security",
+      "enabled": "Yes",
+      "name": "Microsoft Security",
+      "organization": "Microsoft",
+      "relationship": "Microsoft Security; Microsoft Defender for Cloud",
+      "sourceType": "Official Microsoft account",
+      "xHandle": "msftsecurity",
+      "blueskyHandle": "security.microsoft.com",
+      "priority": "100"
+    },
+    {
+      "type": "Author",
+      "identifier": "microsoft-security-response-center",
+      "enabled": "Yes",
+      "name": "Microsoft Security Response Center",
+      "aliases": "MSRC",
+      "organization": "Microsoft",
+      "relationship": "Security vulnerabilities; CVEs",
+      "sourceType": "Official Microsoft account",
+      "xHandle": "msftsecresponse",
+      "blueskyHandle": "msrc.microsoft.com",
+      "priority": "100"
+    },
+    {
+      "type": "Author",
+      "identifier": "example-author-one",
+      "enabled": "Yes",
+      "name": "Example Author One",
+      "organization": "Microsoft",
+      "relationship": "Microsoft Entra",
+      "sourceType": "Microsoft employee",
+      "xHandle": "example_author_one",
+      "blueskyHandle": "author-one.example.com",
+      "priority": "100"
+    },
+    {
+      "type": "Author",
+      "identifier": "example-author-two",
+      "enabled": "Yes",
+      "name": "Example Author Two",
+      "organization": "Microsoft",
+      "relationship": "Azure architecture; Azure networking",
+      "sourceType": "Microsoft employee",
+      "xHandle": "example_author_two",
+      "blueskyHandle": "author-two.example.com",
+      "priority": "100"
+    },
+    {
+      "type": "Source",
+      "identifier": "inoreader",
+      "enabled": "Yes",
+      "name": "Inoreader",
+      "maxItemsPerRun": "200"
+    },
+    {
+      "type": "Source",
+      "identifier": "bluesky",
+      "enabled": "Yes",
+      "name": "Bluesky",
+      "maxItemsPerRun": "100"
+    },
+    {
+      "type": "Source",
+      "identifier": "x",
+      "enabled": "Yes",
+      "name": "X",
+      "maxItemsPerRun": "50"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 23,
+      "loaded": 23,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [],
+    "profile": {
+      "products": [
+        {
+          "identifier": "microsoft-defender-for-cloud",
+          "name": "Microsoft Defender for Cloud",
+          "priority": 100,
+          "aliases": [
+            "Defender for Cloud",
+            "MDC"
+          ]
+        },
+        {
+          "identifier": "microsoft-entra",
+          "name": "Microsoft Entra",
+          "priority": 100,
+          "aliases": [
+            "Entra ID",
+            "Microsoft Entra ID",
+            "Azure AD"
+          ]
+        },
+        {
+          "identifier": "azure-firewall",
+          "name": "Azure Firewall",
+          "priority": 90,
+          "aliases": [
+            "Azure Firewall Premium"
+          ]
+        },
+        {
+          "identifier": "azure-virtual-wan",
+          "name": "Azure Virtual WAN",
+          "priority": 90,
+          "aliases": [
+            "Virtual WAN",
+            "vWAN"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "identifier": "security-vulnerabilities",
+          "name": "Security vulnerabilities",
+          "priority": 100,
+          "aliases": [
+            "CVE",
+            "zero-day",
+            "vulnerability",
+            "exploit"
+          ]
+        },
+        {
+          "identifier": "product-releases",
+          "name": "Product releases",
+          "priority": 90,
+          "aliases": [
+            "release",
+            "GA",
+            "generally available",
+            "public preview"
+          ]
+        },
+        {
+          "identifier": "deprecations-and-retirements",
+          "name": "Deprecations and retirements",
+          "priority": 95,
+          "aliases": [
+            "retirement",
+            "deprecated",
+            "end of support",
+            "breaking change"
+          ]
+        }
+      ],
+      "authors": [
+        {
+          "identifier": "microsoft-azure",
+          "name": "Microsoft Azure",
+          "priority": 100,
+          "aliases": [],
+          "organization": "Microsoft",
+          "relationship": [
+            "Azure platform",
+            "Azure Firewall",
+            "Azure Virtual WAN"
+          ],
+          "sourceType": "Official Microsoft account",
+          "xHandle": "Azure",
+          "blueskyHandle": "azure.microsoft.com"
+        },
+        {
+          "identifier": "microsoft-security",
+          "name": "Microsoft Security",
+          "priority": 100,
+          "aliases": [],
+          "organization": "Microsoft",
+          "relationship": [
+            "Microsoft Security",
+            "Microsoft Defender for Cloud"
+          ],
+          "sourceType": "Official Microsoft account",
+          "xHandle": "msftsecurity",
+          "blueskyHandle": "security.microsoft.com"
+        },
+        {
+          "identifier": "microsoft-security-response-center",
+          "name": "Microsoft Security Response Center",
+          "priority": 100,
+          "aliases": [
+            "MSRC"
+          ],
+          "organization": "Microsoft",
+          "relationship": [
+            "Security vulnerabilities",
+            "CVEs"
+          ],
+          "sourceType": "Official Microsoft account",
+          "xHandle": "msftsecresponse",
+          "blueskyHandle": "msrc.microsoft.com"
+        },
+        {
+          "identifier": "example-author-one",
+          "name": "Example Author One",
+          "priority": 100,
+          "aliases": [],
+          "organization": "Microsoft",
+          "relationship": [
+            "Microsoft Entra"
+          ],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_author_one",
+          "blueskyHandle": "author-one.example.com"
+        },
+        {
+          "identifier": "example-author-two",
+          "name": "Example Author Two",
+          "priority": 100,
+          "aliases": [],
+          "organization": "Microsoft",
+          "relationship": [
+            "Azure architecture",
+            "Azure networking"
+          ],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_author_two",
+          "blueskyHandle": "author-two.example.com"
+        }
+      ],
+      "sources": [
+        {
+          "identifier": "inoreader",
+          "name": "Inoreader",
+          "maxItemsPerRun": 200
+        },
+        {
+          "identifier": "bluesky",
+          "name": "Bluesky",
+          "maxItemsPerRun": 100
+        },
+        {
+          "identifier": "x",
+          "name": "X",
+          "maxItemsPerRun": 50
+        }
+      ],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "description": "The seven products and topics from the monitoring workbook load in reading order.",
+  "rows": [
+    {
+      "type": "Product",
+      "identifier": "microsoft-defender-for-cloud",
+      "enabled": "Yes",
+      "name": "Microsoft Defender for Cloud",
+      "aliases": "Defender for Cloud;MDC",
+      "priority": "100"
+    },
+    {
+      "type": "Product",
+      "identifier": "microsoft-entra",
+      "enabled": "Yes",
+      "name": "Microsoft Entra",
+      "aliases": "Entra ID;Microsoft Entra ID;Azure AD",
+      "priority": "100"
+    },
+    {
+      "type": "Product",
+      "identifier": "azure-firewall",
+      "enabled": "Yes",
+      "name": "Azure Firewall",
+      "aliases": "Azure Firewall Premium",
+      "priority": "90"
+    },
+    {
+      "type": "Product",
+      "identifier": "azure-virtual-wan",
+      "enabled": "Yes",
+      "name": "Azure Virtual WAN",
+      "aliases": "Virtual WAN;vWAN",
+      "priority": "90"
+    },
+    {
+      "type": "Topic",
+      "identifier": "security-vulnerabilities",
+      "enabled": "Yes",
+      "name": "Security vulnerabilities",
+      "aliases": "CVE;zero-day;vulnerability;exploit",
+      "priority": "100"
+    },
+    {
+      "type": "Topic",
+      "identifier": "product-releases",
+      "enabled": "Yes",
+      "name": "Product releases",
+      "aliases": "release;GA;generally available;public preview",
+      "priority": "90"
+    },
+    {
+      "type": "Topic",
+      "identifier": "deprecations-and-retirements",
+      "enabled": "Yes",
+      "name": "Deprecations and retirements",
+      "aliases": "retirement;deprecated;end of support;breaking change",
+      "priority": "95"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 15,
+      "loaded": 15,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      }
+    ],
+    "profile": {
+      "products": [
+        {
+          "identifier": "microsoft-defender-for-cloud",
+          "name": "Microsoft Defender for Cloud",
+          "priority": 100,
+          "aliases": [
+            "Defender for Cloud",
+            "MDC"
+          ]
+        },
+        {
+          "identifier": "microsoft-entra",
+          "name": "Microsoft Entra",
+          "priority": 100,
+          "aliases": [
+            "Entra ID",
+            "Microsoft Entra ID",
+            "Azure AD"
+          ]
+        },
+        {
+          "identifier": "azure-firewall",
+          "name": "Azure Firewall",
+          "priority": 90,
+          "aliases": [
+            "Azure Firewall Premium"
+          ]
+        },
+        {
+          "identifier": "azure-virtual-wan",
+          "name": "Azure Virtual WAN",
+          "priority": 90,
+          "aliases": [
+            "Virtual WAN",
+            "vWAN"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "identifier": "security-vulnerabilities",
+          "name": "Security vulnerabilities",
+          "priority": 100,
+          "aliases": [
+            "CVE",
+            "zero-day",
+            "vulnerability",
+            "exploit"
+          ]
+        },
+        {
+          "identifier": "product-releases",
+          "name": "Product releases",
+          "priority": 90,
+          "aliases": [
+            "release",
+            "GA",
+            "generally available",
+            "public preview"
+          ]
+        },
+        {
+          "identifier": "deprecations-and-retirements",
+          "name": "Deprecations and retirements",
+          "priority": 95,
+          "aliases": [
+            "retirement",
+            "deprecated",
+            "end of support",
+            "breaking change"
+          ]
+        }
+      ],
+      "authors": [],
+      "sources": [],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

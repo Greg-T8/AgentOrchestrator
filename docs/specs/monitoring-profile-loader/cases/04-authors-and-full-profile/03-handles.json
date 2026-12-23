@@ -1,0 +1,217 @@
+{
+  "description": "One leading @ is removed and nothing else is checked. A handle of only @ is blank. An author with no handle loads with a warning.",
+  "rows": [
+    {
+      "type": "Author",
+      "identifier": "author-1",
+      "enabled": "Yes",
+      "name": "Author 1",
+      "sourceType": "Microsoft employee",
+      "xHandle": "@example_one"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-2",
+      "enabled": "Yes",
+      "name": "Author 2",
+      "sourceType": "Microsoft employee",
+      "blueskyHandle": " @two.example.com "
+    },
+    {
+      "type": "Author",
+      "identifier": "author-3",
+      "enabled": "Yes",
+      "name": "Author 3",
+      "sourceType": "Microsoft employee",
+      "xHandle": "@@example_three",
+      "blueskyHandle": "not a handle!"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-4",
+      "enabled": "Yes",
+      "name": "Author 4",
+      "sourceType": "Microsoft employee",
+      "xHandle": "@",
+      "blueskyHandle": "  "
+    },
+    {
+      "type": "Author",
+      "identifier": "author-5",
+      "enabled": "Yes",
+      "name": "Author 5",
+      "sourceType": "Microsoft employee"
+    },
+    {
+      "type": "Source",
+      "identifier": "inoreader",
+      "enabled": "Yes",
+      "name": "Inoreader",
+      "maxItemsPerRun": "200"
+    },
+    {
+      "type": "Source",
+      "identifier": "bluesky",
+      "enabled": "Yes",
+      "name": "Bluesky",
+      "maxItemsPerRun": "100"
+    },
+    {
+      "type": "Source",
+      "identifier": "x",
+      "enabled": "Yes",
+      "name": "X",
+      "maxItemsPerRun": "50"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 16,
+      "loaded": 16,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [
+      {
+        "severity": "warning",
+        "code": "no-handle",
+        "position": 4,
+        "type": "Author",
+        "identifier": "author-4"
+      },
+      {
+        "severity": "warning",
+        "code": "no-handle",
+        "position": 5,
+        "type": "Author",
+        "identifier": "author-5"
+      }
+    ],
+    "profile": {
+      "products": [],
+      "topics": [],
+      "authors": [
+        {
+          "identifier": "author-1",
+          "name": "Author 1",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_one"
+        },
+        {
+          "identifier": "author-2",
+          "name": "Author 2",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee",
+          "blueskyHandle": "two.example.com"
+        },
+        {
+          "identifier": "author-3",
+          "name": "Author 3",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee",
+          "xHandle": "@example_three",
+          "blueskyHandle": "not a handle!"
+        },
+        {
+          "identifier": "author-4",
+          "name": "Author 4",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee"
+        },
+        {
+          "identifier": "author-5",
+          "name": "Author 5",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee"
+        }
+      ],
+      "sources": [
+        {
+          "identifier": "inoreader",
+          "name": "Inoreader",
+          "maxItemsPerRun": 200
+        },
+        {
+          "identifier": "bluesky",
+          "name": "Bluesky",
+          "maxItemsPerRun": 100
+        },
+        {
+          "identifier": "x",
+          "name": "X",
+          "maxItemsPerRun": 50
+        }
+      ],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

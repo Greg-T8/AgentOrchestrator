@@ -1,0 +1,160 @@
+{
+  "description": "Organization is trimmed and may be blank. Relationship follows the alias rules and is not checked against products or topics.",
+  "rows": [
+    {
+      "type": "Author",
+      "identifier": "author-1",
+      "enabled": "Yes",
+      "name": "Author 1",
+      "sourceType": "Microsoft employee",
+      "xHandle": "example_1",
+      "organization": "  Example Org ",
+      "relationship": " Unknown thing; unknown THING ;;Author 1; Other "
+    },
+    {
+      "type": "Author",
+      "identifier": "author-2",
+      "enabled": "Yes",
+      "name": "Author 2",
+      "sourceType": "Microsoft employee",
+      "xHandle": "example_2",
+      "organization": "  ",
+      "relationship": " ; "
+    },
+    {
+      "type": "Source",
+      "identifier": "inoreader",
+      "enabled": "Yes",
+      "name": "Inoreader",
+      "maxItemsPerRun": "200"
+    },
+    {
+      "type": "Source",
+      "identifier": "bluesky",
+      "enabled": "Yes",
+      "name": "Bluesky",
+      "maxItemsPerRun": "100"
+    },
+    {
+      "type": "Source",
+      "identifier": "x",
+      "enabled": "Yes",
+      "name": "X",
+      "maxItemsPerRun": "50"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 13,
+      "loaded": 13,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [],
+    "profile": {
+      "products": [],
+      "topics": [],
+      "authors": [
+        {
+          "identifier": "author-1",
+          "name": "Author 1",
+          "priority": 75,
+          "aliases": [],
+          "organization": "Example Org",
+          "relationship": [
+            "Unknown thing",
+            "Author 1",
+            "Other"
+          ],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_1"
+        },
+        {
+          "identifier": "author-2",
+          "name": "Author 2",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_2"
+        }
+      ],
+      "sources": [
+        {
+          "identifier": "inoreader",
+          "name": "Inoreader",
+          "maxItemsPerRun": 200
+        },
+        {
+          "identifier": "bluesky",
+          "name": "Bluesky",
+          "maxItemsPerRun": 100
+        },
+        {
+          "identifier": "x",
+          "name": "X",
+          "maxItemsPerRun": 50
+        }
+      ],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

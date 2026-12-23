@@ -1,0 +1,72 @@
+{
+  "description": "With no rows, every required setting is missing and the load fails.",
+  "rows": [],
+  "expected": {
+    "succeeded": false,
+    "counts": {
+      "read": 0,
+      "loaded": 0,
+      "disabled": 0,
+      "rejected": 0
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "classification-model"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "deduplication-model"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "synthesis-model"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "x-retrieval-model"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "personal-report-threshold"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "team-report-threshold"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "personal-report-max-items"
+      },
+      {
+        "severity": "error",
+        "code": "missing-required-setting",
+        "type": "Setting",
+        "identifier": "team-report-max-items"
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      },
+      {
+        "severity": "warning",
+        "code": "nothing-to-monitor"
+      }
+    ],
+    "profile": null
+  }
+}

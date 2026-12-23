@@ -1,0 +1,89 @@
+{
+  "description": "A disabled required setting gives one error, counts as disabled, and fails the load. Its value is not checked.",
+  "rows": [
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "No",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": " FALSE ",
+      "value": "abc"
+    }
+  ],
+  "expected": {
+    "succeeded": false,
+    "counts": {
+      "read": 8,
+      "loaded": 6,
+      "disabled": 2,
+      "rejected": 0
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "disabled-required-setting",
+        "position": 7,
+        "type": "Setting",
+        "identifier": "synthesis-model",
+        "field": "enabled"
+      },
+      {
+        "severity": "error",
+        "code": "disabled-required-setting",
+        "position": 8,
+        "type": "Setting",
+        "identifier": "team-report-threshold",
+        "field": "enabled"
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      },
+      {
+        "severity": "warning",
+        "code": "nothing-to-monitor"
+      }
+    ],
+    "profile": null
+  }
+}

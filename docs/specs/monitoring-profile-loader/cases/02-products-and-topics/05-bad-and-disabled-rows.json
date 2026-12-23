@@ -1,0 +1,190 @@
+{
+  "description": "Every problem in a row is reported. Disabled rows are not checked further, and rows that did not load never cause a shared-text warning.",
+  "rows": [
+    {
+      "type": "Product",
+      "identifier": "good",
+      "enabled": "Yes",
+      "name": "Good",
+      "aliases": "Shared"
+    },
+    {
+      "type": "Product",
+      "identifier": "all-wrong",
+      "enabled": "maybe",
+      "name": " ",
+      "priority": "high",
+      "aliases": "Shared"
+    },
+    {
+      "type": "Product",
+      "identifier": "switched-off",
+      "enabled": "no",
+      "priority": "high",
+      "aliases": "Shared"
+    },
+    {
+      "type": "Topic",
+      "identifier": "nameless",
+      "enabled": "Yes",
+      "aliases": "Something"
+    },
+    {
+      "type": "Product",
+      "identifier": "twin",
+      "enabled": "Yes",
+      "name": "Twin",
+      "aliases": "Shared"
+    },
+    {
+      "type": "Topic",
+      "identifier": "twin",
+      "enabled": "Yes",
+      "name": "Twin"
+    },
+    {
+      "type": "Product",
+      "identifier": "twin",
+      "enabled": "false"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 15,
+      "loaded": 10,
+      "disabled": 1,
+      "rejected": 4
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "invalid-enabled",
+        "position": 2,
+        "type": "Product",
+        "identifier": "all-wrong",
+        "field": "enabled"
+      },
+      {
+        "severity": "error",
+        "code": "missing-value",
+        "position": 2,
+        "type": "Product",
+        "identifier": "all-wrong",
+        "field": "name"
+      },
+      {
+        "severity": "error",
+        "code": "invalid-number",
+        "position": 2,
+        "type": "Product",
+        "identifier": "all-wrong",
+        "field": "priority"
+      },
+      {
+        "severity": "error",
+        "code": "missing-value",
+        "position": 4,
+        "type": "Topic",
+        "identifier": "nameless",
+        "field": "name"
+      },
+      {
+        "severity": "error",
+        "code": "duplicate-identifier",
+        "position": 5,
+        "type": "Product",
+        "identifier": "twin",
+        "field": "identifier",
+        "positions": [
+          5,
+          7
+        ]
+      },
+      {
+        "severity": "warning",
+        "code": "no-sources"
+      }
+    ],
+    "profile": {
+      "products": [
+        {
+          "identifier": "good",
+          "name": "Good",
+          "priority": 75,
+          "aliases": [
+            "Shared"
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "identifier": "twin",
+          "name": "Twin",
+          "priority": 75,
+          "aliases": []
+        }
+      ],
+      "authors": [],
+      "sources": [],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}

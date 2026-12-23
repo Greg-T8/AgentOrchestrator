@@ -1,0 +1,301 @@
+{
+  "description": "All eight source types load, ignoring letter case and outer spaces, and the profile holds the standard spelling. A blank or any other value is an error.",
+  "rows": [
+    {
+      "type": "Author",
+      "identifier": "author-1",
+      "enabled": "Yes",
+      "name": "Author 1",
+      "sourceType": " microsoft EMPLOYEE ",
+      "xHandle": "example_1"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-2",
+      "enabled": "Yes",
+      "name": "Author 2",
+      "sourceType": "OFFICIAL MICROSOFT ACCOUNT",
+      "xHandle": "example_2"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-3",
+      "enabled": "Yes",
+      "name": "Author 3",
+      "sourceType": "MICROSOFT MVP",
+      "xHandle": "example_3"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-4",
+      "enabled": "Yes",
+      "name": "Author 4",
+      "sourceType": "COMMUNITY EXPERT",
+      "xHandle": "example_4"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-5",
+      "enabled": "Yes",
+      "name": "Author 5",
+      "sourceType": "SECURITY RESEARCHER",
+      "xHandle": "example_5"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-6",
+      "enabled": "Yes",
+      "name": "Author 6",
+      "sourceType": "TECHNICAL PUBLICATION",
+      "xHandle": "example_6"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-7",
+      "enabled": "Yes",
+      "name": "Author 7",
+      "sourceType": "TECHNICAL PUBLICATION/AGGREGATOR",
+      "xHandle": "example_7"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-8",
+      "enabled": "Yes",
+      "name": "Author 8",
+      "sourceType": "OTHER CREDIBLE SOURCE",
+      "xHandle": "example_8"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-9",
+      "enabled": "Yes",
+      "name": "Author 9",
+      "xHandle": "example_9"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-10",
+      "enabled": "Yes",
+      "name": "Author 10",
+      "sourceType": "Blogger",
+      "xHandle": "example_10"
+    },
+    {
+      "type": "Author",
+      "identifier": "author-11",
+      "enabled": "Yes",
+      "name": "Author 11",
+      "sourceType": "MVP",
+      "xHandle": "example_11"
+    },
+    {
+      "type": "Source",
+      "identifier": "inoreader",
+      "enabled": "Yes",
+      "name": "Inoreader",
+      "maxItemsPerRun": "200"
+    },
+    {
+      "type": "Source",
+      "identifier": "bluesky",
+      "enabled": "Yes",
+      "name": "Bluesky",
+      "maxItemsPerRun": "100"
+    },
+    {
+      "type": "Source",
+      "identifier": "x",
+      "enabled": "Yes",
+      "name": "X",
+      "maxItemsPerRun": "50"
+    },
+    {
+      "type": "Setting",
+      "identifier": "classification-model",
+      "enabled": "Yes",
+      "value": "example/classifier"
+    },
+    {
+      "type": "Setting",
+      "identifier": "deduplication-model",
+      "enabled": "Yes",
+      "value": "example/deduplicator"
+    },
+    {
+      "type": "Setting",
+      "identifier": "synthesis-model",
+      "enabled": "Yes",
+      "value": "example/writer"
+    },
+    {
+      "type": "Setting",
+      "identifier": "x-retrieval-model",
+      "enabled": "Yes",
+      "value": "example/x-search"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-threshold",
+      "enabled": "Yes",
+      "value": "60"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-threshold",
+      "enabled": "Yes",
+      "value": "75"
+    },
+    {
+      "type": "Setting",
+      "identifier": "personal-report-max-items",
+      "enabled": "Yes",
+      "value": "20"
+    },
+    {
+      "type": "Setting",
+      "identifier": "team-report-max-items",
+      "enabled": "Yes",
+      "value": "10"
+    }
+  ],
+  "expected": {
+    "succeeded": true,
+    "counts": {
+      "read": 22,
+      "loaded": 19,
+      "disabled": 0,
+      "rejected": 3
+    },
+    "problems": [
+      {
+        "severity": "error",
+        "code": "missing-value",
+        "position": 9,
+        "type": "Author",
+        "identifier": "author-9",
+        "field": "sourceType"
+      },
+      {
+        "severity": "error",
+        "code": "unknown-value",
+        "position": 10,
+        "type": "Author",
+        "identifier": "author-10",
+        "field": "sourceType"
+      },
+      {
+        "severity": "error",
+        "code": "unknown-value",
+        "position": 11,
+        "type": "Author",
+        "identifier": "author-11",
+        "field": "sourceType"
+      }
+    ],
+    "profile": {
+      "products": [],
+      "topics": [],
+      "authors": [
+        {
+          "identifier": "author-1",
+          "name": "Author 1",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft employee",
+          "xHandle": "example_1"
+        },
+        {
+          "identifier": "author-2",
+          "name": "Author 2",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Official Microsoft account",
+          "xHandle": "example_2"
+        },
+        {
+          "identifier": "author-3",
+          "name": "Author 3",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Microsoft MVP",
+          "xHandle": "example_3"
+        },
+        {
+          "identifier": "author-4",
+          "name": "Author 4",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Community expert",
+          "xHandle": "example_4"
+        },
+        {
+          "identifier": "author-5",
+          "name": "Author 5",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Security researcher",
+          "xHandle": "example_5"
+        },
+        {
+          "identifier": "author-6",
+          "name": "Author 6",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Technical publication",
+          "xHandle": "example_6"
+        },
+        {
+          "identifier": "author-7",
+          "name": "Author 7",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Technical publication/aggregator",
+          "xHandle": "example_7"
+        },
+        {
+          "identifier": "author-8",
+          "name": "Author 8",
+          "priority": 75,
+          "aliases": [],
+          "relationship": [],
+          "sourceType": "Other credible source",
+          "xHandle": "example_8"
+        }
+      ],
+      "sources": [
+        {
+          "identifier": "inoreader",
+          "name": "Inoreader",
+          "maxItemsPerRun": 200
+        },
+        {
+          "identifier": "bluesky",
+          "name": "Bluesky",
+          "maxItemsPerRun": 100
+        },
+        {
+          "identifier": "x",
+          "name": "X",
+          "maxItemsPerRun": 50
+        }
+      ],
+      "settings": {
+        "classification-model": "example/classifier",
+        "deduplication-model": "example/deduplicator",
+        "synthesis-model": "example/writer",
+        "x-retrieval-model": "example/x-search",
+        "personal-report-threshold": 60,
+        "team-report-threshold": 75,
+        "personal-report-max-items": 20,
+        "team-report-max-items": 10
+      }
+    }
+  }
+}
