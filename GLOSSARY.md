@@ -95,6 +95,10 @@ Evidence that a specific **operational skill release** or **run skill set** meet
 A small task in a throwaway repository that provides **platform qualification** for a **run skill set** before the **orchestration pilot**.
 _Avoid_: canary, pilot
 
+**Practice assessment**:
+A small **module suitability assessment** with made-up requirements that provides **platform qualification** for the Azure specialist's **operational skill release** before its first real task.
+_Avoid_: canary, practice task
+
 ## Delivery
 
 **Trial**:
@@ -116,4 +120,4 @@ _Avoid_: failure test, recovery test
 The authoritative plan for implementing a specific application, separate from the **orchestration pilot**.
 
 **Module suitability assessment**:
-An evidence-based assessment of whether an infrastructure module meets the application's requirements.
+An evidence-based assessment of whether one exact version of an infrastructure module meets a task's requirements, resulting in suitable, suitable with exceptions, or unsuitable.
