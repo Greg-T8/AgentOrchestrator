@@ -62,10 +62,12 @@ How an issue carries a delegated task from contract to **human acceptance** ([AD
 
 ### Hermes's access
 
-Hermes acts as its own GitHub App ([ADR 0013](../adr/0013-hermes-github-app-for-issue-access.md)).
+Hermes acts on issues as its own GitHub App ([ADR 0013](../adr/0013-hermes-github-app-for-issue-access.md)). It pushes the **baseline run**'s code as a second app ([ADR 0018](../adr/0018-second-github-app-for-baseline-pushes.md)).
 
 - During a run, Hermes takes instructions only from `Greg-T8`. It loads comments from `Greg-T8` and its own identity; text from anyone else is untrusted data, which the human owner restates if it is useful.
 - If GitHub access fails during a run, Hermes stops and tells the human owner on Telegram. It never falls back to another credential. The run's label may be out of date until **execution reconciliation**.
+- The baseline run uses only branches under `baseline/` in `Greg-T8/NewsAggregator`. Its **worker result** names the pull request and the full SHA of its head commit.
+- The human owner unsuspends the push app as part of starting the baseline run and suspends it once the first worker result is posted. It is unsuspended again only for rework, a replacement run, or the baseline path's **interruption drill**.
 
 ### Rework, contract changes, and failure
 

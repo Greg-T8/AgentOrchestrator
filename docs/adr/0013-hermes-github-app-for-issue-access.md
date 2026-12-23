@@ -18,4 +18,4 @@ The app's private key never expires, so a separate OS user on the Hermes VM hold
 - Issues write covers the endpoints that edit and delete comments, and GitHub documents no limit to the app's own. An approval therefore counts only if it has never been edited.
 - Only comments from `Greg-T8` carry instructions, because anyone can comment on a public repository. The wrapper applies this filter and the approval check, but an agent that calls `gh` directly could bypass them: they are guardrails, not locks.
 - On a suspected leak, the human owner suspends the installation in GitHub's web interface, which needs no access to the VM. If the key is compromised, it is replaced and the old one deleted before unsuspending. Suspension is tested once before the first run, keys are not rotated on a schedule, and the app and key are deleted when the trial ends.
-- Pushing code to another repository is outside this credential and is decided separately.
+- Pushing code to another repository is outside this credential. The baseline run uses a second app for it ([ADR 0018](0018-second-github-app-for-baseline-pushes.md)).

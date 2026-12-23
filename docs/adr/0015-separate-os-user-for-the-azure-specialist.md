@@ -17,7 +17,7 @@ Its only credential is a dedicated model-provider key with a low spending limit.
 - The human owner starts each task by hand from an **approved specification revision**. The specialist clones the public repository anonymously and returns a local patch and validation output, which the human owner reviews and publishes.
 - A scripted isolation test is a **readiness gate**. It runs from inside an `azure-iac` Hermes session before every task, and every check must pass:
   - It has no `sudo` rights, privileged groups, or Docker socket access.
-  - Minting a GitHub token, reading the app's private key, and finding a cached token all fail, and `gh` is not signed in.
+  - Minting a GitHub token with either app's script, reading either app's private key, and finding a cached token all fail, and `gh` is not signed in.
   - The Azure CLI is missing or signed out, and no Azure login files or `ARM_*` or `AZURE_*` variables exist.
   - Other users' home directories and process environments are unreadable.
   - The private network and the VM's local services are unreachable, while the main Hermes user can still reach them.
