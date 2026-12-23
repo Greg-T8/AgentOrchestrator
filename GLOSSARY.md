@@ -46,6 +46,10 @@ _Avoid_: job, attempt
 One independently verifiable slice of an approved task, fixed by the **approved specification revision** and worked within a **run**. A question on the planning map is a decision ticket instead.
 _Avoid_: subtask, issue (for a slice of a task)
 
+**Intervention**:
+An action the human owner has to take during a **run**, before its **worker result** is posted, for it to continue or stay on track. Starting the run, reviewing its result, and looking without acting are not interventions.
+_Avoid_: touchpoint, manual step
+
 **Worker result**:
 An execution outcome and its associated **source evidence**, distinct from **human acceptance**.
 
@@ -103,6 +107,10 @@ _Avoid_: trial
 
 **Baseline run**:
 The **orchestration pilot** task carried out by the **orchestration platform** acting as its own coder, without a separate **coding execution layer**, so that layer's contribution can be measured.
+
+**Interruption drill**:
+A deliberate stop of a worker partway through, outside the **orchestration pilot**'s own **runs**, to show whether **execution reconciliation** and a fresh start work.
+_Avoid_: failure test, recovery test
 
 **Application delivery plan**:
 The authoritative plan for implementing a specific application, separate from the **orchestration pilot**.

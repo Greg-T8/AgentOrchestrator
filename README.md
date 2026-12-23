@@ -5,7 +5,7 @@ A public trial of agent orchestration tools. I'm kicking the tires on [Hermes Ag
 ## How the trial runs
 
 - **Hermes Agent** runs self-hosted on a single Ubuntu VM in a home lab. It handles scheduled work, memory, and Telegram messaging.
-- **One bounded coding task** from a separate application, the News Aggregator, runs twice: once with Hermes coding on its own, and once through T3 Code. The results are compared against criteria agreed in advance.
+- **One bounded coding task** from a separate application, the News Aggregator, runs twice: once with Hermes coding on its own, and once through T3 Code. The results are compared against [criteria agreed in advance](docs/benchmark-criteria.md).
 - **GitHub issues** in this repository hold every decision and task, so the work can be followed in the open.
 
 ## Where to look

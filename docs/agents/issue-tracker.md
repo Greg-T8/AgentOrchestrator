@@ -77,7 +77,7 @@ Hermes acts as its own GitHub App ([ADR 0013](../adr/0013-hermes-github-app-for-
 
 - Only the human owner closes runs and tasks. **Completed** means accepted; **not planned** means abandoned.
 - The pilot task closes after both runs have ended, with a comment naming the run whose result is kept. If neither run succeeds, it closes as not planned or the contract is revised.
-- The T3 Code go/no-go is recorded separately from the task's acceptance.
+- The T3 Code go/no-go is recorded separately from the task's acceptance, using [benchmark-criteria.md](../benchmark-criteria.md). Neither pilot run is accepted or sent for rework until both have posted a first worker result.
 
 ## Views
 
