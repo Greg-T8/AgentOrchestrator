@@ -28,7 +28,7 @@ Both runs use exactly these seven:
 | `diagnosing-bugs` | Used when a test fails for an unclear reason |
 | `pr` | Writes the pull request that ends the run |
 
-Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill descriptions to 60 characters, so automatic selection is unreliable.
+Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill descriptions to 60 characters, so automatic selection is unreliable. Before the pilot, Hermes moves to v1.0.8 and `skills.index_desc_limit` is set to 1024 ([Decide whether to upgrade Hermes before the trial](https://github.com/Greg-T8/AgentOrchestrator/issues/22)).
 
 ## Source and updates
 
