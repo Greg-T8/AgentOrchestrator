@@ -86,8 +86,9 @@ T3 Code pushes its run's code as its own GitHub App, from its own VM ([ADR 0019]
 ### Closing
 
 - Only the human owner closes runs and tasks. **Completed** means accepted; **not planned** means abandoned.
-- The pilot task closes after both runs have ended, with a comment naming the run whose result is kept. If neither run succeeds, it closes as not planned or the contract is revised.
+- The pilot task closes after both runs have ended, with a comment naming the run whose result is kept, chosen as [pilot-closeout.md](../pilot-closeout.md#kept-run) describes. If neither run succeeds, it closes as not planned or the contract is revised.
 - The T3 Code go/no-go is recorded separately from the task's acceptance, using [benchmark-criteria.md](../benchmark-criteria.md). Neither pilot run is accepted or sent for rework until both have posted a first worker result.
+- The pilot itself finishes later, when the human owner closes the "Pilot closeout" issue ([pilot-closeout.md](../pilot-closeout.md#finish-line)).
 
 ## Views
 

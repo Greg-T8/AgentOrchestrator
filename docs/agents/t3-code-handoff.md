@@ -40,7 +40,7 @@ If the launch reply is lost, Hermes looks the thread up by its request ID and ne
 
 Hermes captures the evidence as soon as the thread finishes, fails, or is stopped, before it posts the **worker result** or changes the label, and again after each rework round.
 
-- **Private, on the Hermes VM**: thread details, run records, every message, and the full activity log, paged to the end with the item count recorded. It is kept until the go/no-go is recorded; the human owner then decides whether to delete it.
+- **Private, on the Hermes VM**: thread details, run records, every message, and the full activity log, paged to the end with the item count recorded. It is kept until the pilot closeout, because the retrospective reads it ([pilot-closeout.md](../pilot-closeout.md#private-session-logs)); the human owner then decides whether to delete it.
 - **Public, on the run's issue**: the evidence the contract lists, scrubbed under the publishing rule, with the thread ID and the private capture's SHA-256 hash.
 - **Code**: the pull request and its head SHA are the record. T3 Code's diffs are not copied.
 - **In T3 Code**: the thread and its worktree are kept until the go/no-go is recorded.

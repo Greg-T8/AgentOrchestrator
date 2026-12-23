@@ -106,8 +106,12 @@ This whole effort: a public, hands-on evaluation of candidate orchestration tool
 _Avoid_: pilot (for the whole effort), proof of concept
 
 **Orchestration pilot**:
-A bounded demonstration of the coordination and execution workflow on one application task. It ends with **human acceptance** and a handoff to application delivery.
+A bounded demonstration of the coordination and execution workflow on one application task. It ends once the **pilot report** is published and any accepted result is handed off to application delivery.
 _Avoid_: trial
+
+**Pilot report**:
+The public record of the **orchestration pilot**'s outcome: the comparison of its **runs**, the verdict on the **coding execution layer**, and the lessons learned.
+_Avoid_: retrospective (for the whole report), write-up
 
 **Baseline run**:
 The **orchestration pilot** task carried out by the **orchestration platform** acting as its own coder, without a separate **coding execution layer**, so that layer's contribution can be measured.

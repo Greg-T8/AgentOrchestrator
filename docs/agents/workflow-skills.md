@@ -12,7 +12,7 @@ Which skills the trial uses, how each side gets them, and how a coding tool qual
 | Approve | GitHub | None: an approval comment |
 | Implement, test, and review | Inside each run | The run skill set below |
 | Independent review of each result | Claude Code, same model and settings for both | `code-review` |
-| Retrospective, once both runs have ended | Claude Code, from the posted **source evidence** | `retro` |
+| Retrospective, after the go/no-go verdict | Claude Code, from the posted **source evidence** and the private session logs, as [pilot-closeout.md](../pilot-closeout.md) describes | `retro` |
 
 ## Run skill set
 

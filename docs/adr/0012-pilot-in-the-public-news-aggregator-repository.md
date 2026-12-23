@@ -1,6 +1,6 @@
 # Pilot in the public News Aggregator repository
 
-The orchestration pilot runs in the News Aggregator's own repository, `Greg-T8/NewsAggregator`, which is public from its first push and MIT licensed. The accepted run then becomes the application's first working code, added to an empty solution that is in place before either run, so the handoff to application delivery is a merge, and anyone can check the result against its public task handoff contract. The repository has no commits yet, so publishing it exposes no old history.
+The orchestration pilot runs in the News Aggregator's own repository, `Greg-T8/NewsAggregator`, which is public from its first push and MIT licensed. The accepted run then becomes the application's first working code, added to an empty solution that is in place before either run, so the handoff to application delivery is a merge and a small update to the application's plans ([pilot-closeout.md](../pilot-closeout.md#handoff-to-application-delivery)), and anyone can check the result against its public task handoff contract. The repository has no commits yet, so publishing it exposes no old history.
 
 ## Considered Options
 
