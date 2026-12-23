@@ -12,3 +12,4 @@ GitHub issues in this public repository are the task owner for the trial: they h
 - The review, rework, and failure-recovery readiness gate (KB-04) is redefined for issues rather than Kanban states.
 - Hermes needs credentialed access to this repository's issues, which is a new boundary under ADR 0006.
 - Evidence attached to issues is public and falls under the publishing rule in AGENTS.md.
+- The original tracker spreadsheet and step-by-step implementation guide are frozen as private archives from December 23, 2026, and are not rewritten here. ADRs hold the reasons, `docs/agents/` the procedures, and issues the steps and gates. IDs from those archives, such as KB-04 and DEC-06, remain only as historical references; new files and issues do not use them as live identifiers.
