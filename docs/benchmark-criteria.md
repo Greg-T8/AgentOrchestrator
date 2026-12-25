@@ -54,13 +54,13 @@ Each scores 2 if one view or command answers it directly, 1 if the answer has to
 ### Working time
 
 - **Total time:** from the start instruction on the run's issue to the worker result being posted there. Reported.
-- **Working time:** total time minus any period when the run was stopped waiting for the human owner. Compared. Handoff overhead stays in.
+- **Working time:** total time minus any period when the run was stopped waiting for the human owner. Compared. Handoff overhead stays in. Any wait for a lost network connection is recorded.
 
 Rework time is reported separately for each round.
 
 ### Cost
 
-The compared number is every token the run used, at the model's public API list price on the day of the first run, with input, cached input, and output priced separately. The T3 Code run includes Hermes's own tokens for handing off, monitoring, and reporting. What was actually paid, or the share of a subscription limit used, is reported where visible.
+The compared number is every token the run used, at the model's public API list price on the day of the first run, with input, cached input, and output priced separately. The T3 Code run includes Hermes's own tokens for handing off, monitoring, and reporting. Tokens Hermes spends on background compaction count in both runs. What was actually paid, or the share of a subscription limit used, is reported where visible.
 
 If either side's tokens cannot be counted, cost is recorded as not measurable.
 

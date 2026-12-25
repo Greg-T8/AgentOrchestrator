@@ -28,7 +28,7 @@ Both runs use exactly these seven:
 | `diagnosing-bugs` | Used when a test fails for an unclear reason |
 | `pr` | Writes the pull request that ends the run |
 
-Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill descriptions to 60 characters, so automatic selection is unreliable. Before the pilot, Hermes moves to v1.0.8 and `skills.index_desc_limit` is set to 1024 ([Decide whether to upgrade Hermes before the trial](https://github.com/Greg-T8/AgentOrchestrator/issues/22)).
+Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill descriptions to 60 characters, so automatic selection is unreliable. Before the pilot, Hermes moves to v1.1.1, which also loads large skills whole, and `skills.index_desc_limit` is set to 1024 ([Decide whether to upgrade Hermes before the trial](https://github.com/Greg-T8/AgentOrchestrator/issues/22)).
 
 ## Source and updates
 
@@ -42,7 +42,7 @@ Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill
 
 These are off for the pilot, because Hermes could choose them over the run skill set, and back on afterward: `test-driven-development`, `systematic-debugging`, `requesting-code-review`, `simplify-code`, and `sdlc-review`. The bundled `github` skill stays on.
 
-Run Hermes in a normal chat session. One-shot runs allow only two sub-agents in total.
+Run Hermes in a normal chat session, without `/goal`. One-shot runs allow only two sub-agents in total.
 
 ## Practice task
 

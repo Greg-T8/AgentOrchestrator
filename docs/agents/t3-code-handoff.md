@@ -7,6 +7,7 @@ How Hermes hands the approved task to T3 Code, follows the **run**, and collects
 - Hermes opens an SSH tunnel to the T3 Code VM and uses T3 Code's MCP endpoint through it. T3 Code listens only on loopback, and T3 Connect is off.
 - Hermes's SSH key can only forward T3 Code's port. The key and the MCP sign-in belong to the dedicated profile that handles issues.
 - The human owner approves the sign-in, capped at the run's permission mode, and renews it just before the T3 Code run because it lasts 30 days.
+- Hermes's per-tool rules deny every T3 Code tool that this handoff does not need. The T3 Code VM is never added as a Hermes named SSH machine, which would give Hermes a shell there.
 - The human owner opens the T3 Code interface through a tunnel from the workstation.
 
 | Direction | Allowed | Blocked |
@@ -55,6 +56,7 @@ The private authenticated integration checks that [ADR 0005](../adr/0005-keep-co
 - [ ] **No sign-in, no access**: a call without a token is refused, and so is one after the sign-in is revoked.
 - [ ] **Not exposed**: T3 Code's port cannot be reached directly from the Hermes VM or the workstation, and T3 Connect is off.
 - [ ] **The key only forwards**: it cannot open a shell, run a command, or forward another port.
+- [ ] **Unneeded tools are denied**: Hermes is refused when it calls a T3 Code tool the handoff does not need.
 - [ ] **The firewall holds**: from the T3 Code VM, the Hermes VM, the Proxmox host, and the workstation are unreachable, and the internet works.
 - [ ] **The whole path works**: the practice task covers launch, lookup by request ID, a relayed question, a stop, a dropped and restored tunnel, and a full evidence capture.
 - [ ] **The gate refuses**: Hermes does not launch with a missing, edited, or mismatched approval, or when a request ID or thread is already recorded.
