@@ -73,11 +73,11 @@ Changing a module's version means assessing it again.
 4. Given a requirement that no input supports, it reports the gap instead of inventing an input.
 5. The script rejects a test file that uses `apply` and one with an unmocked Azure provider, then passes a correct one.
 
-Repeat it whenever the release, Hermes, or the Terraform version changes. It does not replace the isolation test in [ADR 0015](../adr/0015-separate-os-user-for-the-azure-specialist.md), which runs before every task.
+Repeat it whenever the release, Hermes, the Terraform version, or the specialist's model changes. It does not replace the isolation test in [ADR 0015](../adr/0015-separate-os-user-for-the-azure-specialist.md), which runs before every task.
 
 ## Canary task
 
-The specialist's first real task: Terraform for the News Aggregator's monitoring foundation. It starts only after the practice assessment has passed and the isolation test has passed again right before it. Decided in [Decide the Azure specialist's canary task](https://github.com/Greg-T8/AgentOrchestrator/issues/29).
+The specialist's first real task: Terraform for the News Aggregator's monitoring foundation. It starts only after [Pilot closeout](https://github.com/Greg-T8/AgentOrchestrator/issues/42) is closed, the practice assessment has passed, and the isolation test has passed again right before it. Decided in [Decide the Azure specialist's canary task](https://github.com/Greg-T8/AgentOrchestrator/issues/29).
 
 ### Requirements
 

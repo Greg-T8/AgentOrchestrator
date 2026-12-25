@@ -42,7 +42,7 @@ T3 Code drives Claude Code. The reasons are in [ADR 0021](adr/0021-claude-code-w
 
 - Both sides use API keys from the Console organization linked to the human owner's Claude plan, whose $100 monthly credit pays for them. No credit is purchased, and auto-reload is off.
 - Hermes and T3 Code each have their own workspace, key, and $50 monthly limit. Each key is stored only on its own VM.
-- The baseline run starts only with at least $60 of credit left; otherwise it waits for the monthly renewal. If the practice task suggests that a run needs more than $30, these figures are reviewed first.
+- The baseline run starts only with at least $60 of credit left; otherwise it waits for the monthly renewal. The T3 Code run needs at least $30, on the same terms. If the practice task suggests that a run needs more than $30, these figures are reviewed first.
 - If the shared credit runs out during a run, the run is invalid. If a run reaches its own $50 limit, it has failed.
 
 ## Measures

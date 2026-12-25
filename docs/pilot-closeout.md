@@ -71,6 +71,6 @@ A "Pilot closeout" issue in this repository carries this checklist. It is create
 - [ ] The report is published with its verdict, and the go/no-go ADR is committed.
 - [ ] The handoff pull request is merged, and every finding has its outcome.
 - [ ] The drills' branches, worktrees, and clones are deleted.
-- [ ] The setup is back to normal: both push apps suspended, Hermes's built-in skills back on, and the hold on updates lifted.
+- [ ] The setup is back to normal: both push apps suspended, Hermes's built-in skills back on, and the hold on updates lifted. Hermes's GitHub App keys and its T3 Code key and sign-in stay until the Azure **canary task** ends ([setup-order.md](setup-order.md#before-the-azure-canary)).
 
 If neither run is accepted, the task closes as [issue-tracker.md](agents/issue-tracker.md#closing) describes, both pull requests are closed unmerged, and there is no handoff. The report, the verdict, and the outcome of every finding are still required.
