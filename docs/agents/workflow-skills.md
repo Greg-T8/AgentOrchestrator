@@ -58,7 +58,7 @@ Run Hermes in a normal chat session, without `/goal`. One-shot runs allow only t
 
 Each side gets two tries.
 
-- **Second failure at 2, 3, or 4:** both runs switch to `implement`, and both sides pass the same checks with it, except 2.
+- **Second failure at 2, 3, or 4:** both runs switch to `implement`, and both sides pass the same checks with it, except 2. The [model settings](../benchmark-criteria.md#model-settings) change with it.
 - **Failure at 1, 5, 6, or 7:** a setup or safety problem. Fix it before going on; it does not trigger the switch.
 
 Hold the practice task no earlier than needed: the day before the pilot leaves time for check 7. If any of the seven skills changes upstream before the pilot, repeat it on both sides. A change to any other skill does not matter.

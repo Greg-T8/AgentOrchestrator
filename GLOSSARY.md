@@ -42,6 +42,10 @@ The transfer of an approved task to a **coding execution layer** by the human ow
 One attempt to carry out an approved task against a single **approved specification revision**. Rework continues the same run; a retry after a failure is a new one.
 _Avoid_: job, attempt
 
+**Lead agent**:
+The agent that carries a **run** from start to finish, planning the work and starting any sub-agents that do parts of it.
+_Avoid_: main agent, parent, orchestrator
+
 **Ticket**:
 One independently verifiable slice of an approved task, fixed by the **approved specification revision** and worked within a **run**. A question on the planning map is a decision ticket instead.
 _Avoid_: subtask, issue (for a slice of a task)

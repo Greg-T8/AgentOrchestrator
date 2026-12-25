@@ -211,7 +211,7 @@ Posted on the run's issue, directly or by the reporter that issue names, and scr
 - Both reports from `code-review`, and what was done about each finding
 - The commits for each ticket
 - Start and finish times, and any time spent waiting for the human owner
-- The model and reasoning effort used, and token counts split into input, cached input, and output where the tool shows them
+- The model and reasoning effort used, and token counts split into input, cached input, cache writes, and output where the tool shows them
 - Known problems and anything not verified
 - The upstream commit of the skills used
 

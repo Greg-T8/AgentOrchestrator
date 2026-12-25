@@ -46,7 +46,7 @@ Hermes captures the evidence as soon as the thread finishes, fails, or is stoppe
 - **Code**: the pull request and its head SHA are the record. T3 Code's diffs are not copied.
 - **In T3 Code**: the thread and its worktree are kept until the go/no-go is recorded.
 
-T3 Code shortens long command output, so the worker repeats the key test output in its final message. Where the token counts come from is not known yet; the practice task has to show it. If they are only in the coding agent's logs on the VM, the human owner copies them after the worker result is posted.
+T3 Code shortens long command output, so the worker repeats the key test output in its final message. Token counts come from Claude Code's session files on the VM, including those of its sub-agents. The human owner copies them after the worker result is posted and checks them against the Claude Console, as [benchmark-criteria.md](../benchmark-criteria.md#cost) describes.
 
 ## Connection checks
 

@@ -6,7 +6,7 @@ These criteria freeze when the **baseline run** starts. Any later change means r
 
 ## Setup
 
-- **Same model:** both runs use the same model and reasoning effort, recorded here before the baseline run starts. What is compared is T3 Code plus the coding agent it drives, against Hermes with its own tools.
+- **Same model:** both runs use the same model and reasoning effort for each role, as set in [Model settings](#model-settings). What is compared is T3 Code plus the coding agent it drives, against Hermes with its own tools.
 - **Same skills:** both runs use the **run skill set** in [workflow-skills.md](agents/workflow-skills.md).
 - **If no model is available to both:** each side uses its own. Working time, cost, and correctness are then reported for information only, and the go rests on **interventions**, visibility, and the limits that need no baseline.
 - **Order:** the baseline run goes first. Hermes hands off the T3 Code run from a fresh session, with nothing about the baseline solution in the memory it loads, and the handoff contains only the **task handoff contract**.
@@ -15,10 +15,35 @@ These criteria freeze when the **baseline run** starts. Any later change means r
 
 ### Before the baseline run starts
 
-- [ ] The model and reasoning effort are chosen and recorded here.
+- [ ] The practice task shows that every **lead agent** and sub-agent ran on its [model settings](#model-settings), and any fallback used is recorded here.
+- [ ] Both sides draw on the included API credit, and at least $60 of it is left.
 - [ ] T3 Code's permission mode is recorded here: Auto, unless the **practice task** shows it needs Full access.
 - [ ] The [connection checks](agents/t3-code-handoff.md#connection-checks) pass.
-- [ ] Hermes and the coding agent T3 Code drives both expose token counts per run, split into input, cached input, and output.
+- [ ] Hermes and the coding agent T3 Code drives both expose token counts per run, split into input, cached input, cache writes, and output, and the totals match the Claude Console.
+
+## Model settings
+
+T3 Code drives Claude Code. The reasons are in [ADR 0021](adr/0021-claude-code-with-models-split-by-role.md). Every setting is made explicitly on both sides, with full model IDs.
+
+| Case | **Lead agent** | Every sub-agent |
+| --- | --- | --- |
+| Both runs | `claude-opus-5-6` at `low` | `claude-sonnet-5-6` at `medium` |
+| The practice task shows that costs will not fit the credit | `claude-sonnet-5-6` at `high` | `claude-sonnet-5-6` at `medium` |
+| The runs switch to `implement` | `claude-sonnet-5-6` at `medium` | `claude-sonnet-5-6` at `medium` |
+
+- **Compatibility fallback:** if the 5.6 models do not work properly on either side, both sides use the matching 5.5 models at the same effort.
+- **Any switch** applies to both sides, repeats the **practice task**, and happens before the baseline run starts. After that, nothing here changes.
+- **Hermes:** `delegation.model` and `delegation.reasoning_effort` set the sub-agents. The settings belong to the profile that handles issues, so the daily health report keeps its own. Hermes uses the lead agent's settings when it hands off the T3 Code run.
+- **Claude Code:** `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`, and `CLAUDE_CODE_SUBAGENT_EFFORT`. `CLAUDE_CODE_EFFORT_LEVEL` stays unset, because it would override the sub-agents' effort. The version is v2.1.354 or later and is held until both runs end.
+- **Background jobs**, such as titles and summaries: each tool keeps its default model, as long as it is a Claude model on the run's key. T3 Code's text-writing model is set to a Claude one. The practice task records what each job used.
+- **Prompt cache:** five minutes on both sides: `prompt_caching.cache_ttl: "5m"` in Hermes and `FORCE_PROMPT_CACHING_5M=1` in Claude Code.
+
+### Keys and spending
+
+- Both sides use API keys from the Console organization linked to the human owner's Claude plan, whose $100 monthly credit pays for them. No credit is purchased, and auto-reload is off.
+- Hermes and T3 Code each have their own workspace, key, and $50 monthly limit. Each key is stored only on its own VM.
+- The baseline run starts only with at least $60 of credit left; otherwise it waits for the monthly renewal. If the practice task suggests that a run needs more than $30, these figures are reviewed first.
+- If the shared credit runs out during a run, the run is invalid. If a run reaches its own $50 limit, it has failed.
 
 ## Measures
 
@@ -60,7 +85,9 @@ Rework time is reported separately for each round.
 
 ### Cost
 
-The compared number is every token the run used, at the model's public API list price on the day of the first run, with input, cached input, and output priced separately. The T3 Code run includes Hermes's own tokens for handing off, monitoring, and reporting. Tokens Hermes spends on background compaction count in both runs. What was actually paid, or the share of a subscription limit used, is reported where visible.
+The compared number is every token the run used, at the model's public API list price on the day of the first run, with input, cached input, cache writes, and output priced separately. Cache writes are priced at the five-minute rate, or at the one-hour rate for any the records show were kept that long. Sub-agents and background jobs count, each at the price of the model that did the work. The T3 Code run includes Hermes's own tokens for handing off, monitoring, and reporting. Tokens Hermes spends on background compaction count in both runs. What was actually paid, or the share of a subscription limit used, is reported where visible.
+
+The main count comes from each tool's own records: Hermes's session database, and Claude Code's session files on the T3 Code VM. Each total is compared with its key's usage in the Claude Console. If they differ by more than 5% and the difference cannot be explained, the Console figure is used.
 
 If either side's tokens cannot be counted, cost is recorded as not measurable.
 
