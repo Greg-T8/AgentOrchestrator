@@ -36,7 +36,7 @@ Name the leading skill explicitly when starting a run. Hermes v0.23.3 cuts skill
 - **Workstation:** the skills CLI updates the global skills daily and records the commit.
 - **Hermes:** a Git clone of the upstream repository, read-only to Hermes's OS user, with only the seven skills exposed through `skills.external_dirs`.
 - **T3 Code VM:** the same kind of clone, owned by an administrator and read-only to T3 Code's OS user. Seven symlinks in `~/.claude/skills` expose only the run skill set to Claude Code, whose config directory stays at its default. The upstream plugin is not used, because it installs every published skill.
-- **Just before the practice task:** move both clones to the latest upstream commit, and confirm with `git rev-parse HEAD` that they match. Hold that commit on both until the second pilot run has ended. If a fix is needed sooner, update both sides together and repeat the practice task.
+- **Just before the practice task:** move both clones to the latest upstream commit, and confirm with `git rev-parse HEAD` that they match. Hold that commit on both until both pilot runs and both [interruption drills](interruption-drill.md) are done. If a fix is needed sooner, update both sides together and repeat the practice task.
 - **Link check:** T3 Code's OS user cannot change the skill text but could replace the symlinks in its own home directory. Check the links and the commit before the practice task, and before and after the T3 Code run.
 - **On each run's issue:** record the commit in use.
 
@@ -79,6 +79,7 @@ The practice task follows the pilot's own procedure in [issue-tracker.md](issue-
 2. Hermes goes first, coding the task itself in a normal chat session.
 3. From a fresh session, Hermes hands the same contract to T3 Code as [t3-code-handoff.md](t3-code-handoff.md) describes. Hermes's GitHub access and its connection to T3 Code must work by then.
 4. After T3 Code passes, Hermes launches the contract once more, on a new repository and sub-issue, for the disruptive [connection checks](t3-code-handoff.md#connection-checks). The start message tells the worker to ask one harmless question first, which Hermes relays. The human owner then drops and restores the tunnel, and tells Hermes to stop the thread. This launch ends as failed on purpose and is not one of T3 Code's tries.
+5. Each side gets a [trial crash](interruption-drill.md#trial-crash), on a new repository and sub-issue: the human owner kills the service while the worker is busy and confirms that the work does not restart by itself. Avoid the time of the daily health report on the Hermes VM. This is not one of the side's tries either.
 
 ### Checks
 

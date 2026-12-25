@@ -5,7 +5,7 @@ What happens after both **orchestration pilot** **runs** have ended: which run i
 ## Order
 
 1. Both runs end. The human owner chooses the kept run, closes the task with a comment naming it, and merges its pull request.
-2. The **interruption drills** are carried out.
+2. The **interruption drills** are carried out, as [interruption-drill.md](agents/interruption-drill.md) describes.
 3. The verdict is written from the frozen criteria, before any lessons, so that the lessons cannot influence it.
 4. The retrospective is written, and each finding gets an outcome.
 5. The report is published, and the handoff is merged.
@@ -70,6 +70,7 @@ A "Pilot closeout" issue in this repository carries this checklist. It is create
 - [ ] Both interruption drills are done, and the results of the [connection checks](agents/t3-code-handoff.md#connection-checks) are recorded.
 - [ ] The report is published with its verdict, and the go/no-go ADR is committed.
 - [ ] The handoff pull request is merged, and every finding has its outcome.
+- [ ] The drills' branches, worktrees, and clones are deleted.
 - [ ] The setup is back to normal: both push apps suspended, Hermes's built-in skills back on, and the hold on updates lifted.
 
 If neither run is accepted, the task closes as [issue-tracker.md](agents/issue-tracker.md#closing) describes, both pull requests are closed unmerged, and there is no handoff. The report, the verdict, and the outcome of every finding are still required.

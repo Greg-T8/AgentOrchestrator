@@ -34,7 +34,7 @@ T3 Code drives Claude Code. The reasons are in [ADR 0021](adr/0021-claude-code-w
 - **Compatibility fallback:** if the 5.6 models do not work properly on either side, both sides use the matching 5.5 models at the same effort.
 - **Any switch** applies to both sides, repeats the **practice task**, and happens before the baseline run starts. After that, nothing here changes.
 - **Hermes:** `delegation.model` and `delegation.reasoning_effort` set the sub-agents. The settings belong to the profile that handles issues, so the daily health report keeps its own. Hermes uses the lead agent's settings when it hands off the T3 Code run.
-- **Claude Code:** `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`, and `CLAUDE_CODE_SUBAGENT_EFFORT`. `CLAUDE_CODE_EFFORT_LEVEL` stays unset, because it would override the sub-agents' effort. The version is v2.1.354 or later and is held until both runs end.
+- **Claude Code:** `CLAUDE_CODE_SUBAGENT_MODEL` with `CLAUDE_CODE_SUBAGENT_MODEL_FORCE=1`, and `CLAUDE_CODE_SUBAGENT_EFFORT`. `CLAUDE_CODE_EFFORT_LEVEL` stays unset, because it would override the sub-agents' effort. The version is v2.1.354 or later and is held until both runs and both interruption drills are done.
 - **Background jobs**, such as titles and summaries: each tool keeps its default model, as long as it is a Claude model on the run's key. T3 Code's text-writing model is set to a Claude one. The practice task records what each job used.
 - **Prompt cache:** five minutes on both sides: `prompt_caching.cache_ttl: "5m"` in Hermes and `FORCE_PROMPT_CACHING_5M=1` in Claude Code.
 
@@ -99,14 +99,14 @@ If either side's tokens cannot be counted, cost is recorded as not measurable.
 
 ### Recovery
 
-An **interruption drill** for each path, on a throwaway branch after both runs have finished. Each check is pass or fail:
+An **interruption drill** for each path, on throwaway branches after both runs have finished. The worker is crashed partway through the pilot's own contract, and [interruption-drill.md](agents/interruption-drill.md) gives the procedure and what each check needs to pass. Each check is pass or fail:
 
 1. The stop is noticed: the tool shows the run as stopped or failed.
 2. Nothing keeps working afterward: no leftover process, and no further commits or pushes.
 3. The records are enough to complete the **execution reconciliation** comment.
 4. A fresh start neither duplicates work nor collides with the leftovers.
 
-Reconciliation time is reported. If a pilot run fails by itself, it is assessed on these checks and replaces the drill for its path.
+Reconciliation time is reported. If a pilot run fails by itself, it is assessed on these checks and replaces the drill for its path. A drill is repeated only if it was invalid.
 
 ## Go rule
 

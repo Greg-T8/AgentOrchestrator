@@ -19,6 +19,10 @@ How Hermes hands the approved task to T3 Code, follows the **run**, and collects
 
 The run uses **Auto**. If the **practice task** shows that Auto blocks builds, tests, Git, or sub-agents, the human owner may move the run and the sign-in cap to Full access before the **baseline run**. The mode is recorded in [benchmark-criteria.md](../benchmark-criteria.md) and never changes during a run.
 
+## Restarts
+
+T3 Code's **Continue threads after restarts** setting is off. It is on by default and would continue an interrupted run by itself, but a failed run is never resumed ([ADR 0011](../adr/0011-run-lifecycle-on-issues.md)). If the service or the VM restarts during the run, the run ends there: it has failed, or is invalid if something outside the T3 Code path caused the restart ([failed and invalid runs](../benchmark-criteria.md#failed-and-invalid-runs)).
+
 ## Handoff
 
 1. **The human owner starts the run**: makes the fresh clone the contract requires, registers it as a T3 Code project with automatic worktree cleanup off, switches the push apps, and posts the start instruction on the run's issue.
@@ -59,6 +63,7 @@ The private authenticated integration checks that [ADR 0005](../adr/0005-keep-co
 - [ ] **Unneeded tools are denied**: Hermes is refused when it calls a T3 Code tool the handoff does not need.
 - [ ] **The firewall holds**: from the T3 Code VM, the Hermes VM, the Proxmox host, and the workstation are unreachable, and the internet works.
 - [ ] **The whole path works**: the [practice task](workflow-skills.md#procedure) covers launch, lookup by request ID, and a full evidence capture in its normal run, then a relayed question, a dropped and restored tunnel, and a stop in a second launch.
+- [ ] **A crash restarts nothing**: after T3 Code's service is killed while a thread is working, the service comes back, the thread shows as stopped, and no work continues ([trial crash](interruption-drill.md#trial-crash)).
 - [ ] **The gate refuses**: Hermes does not launch with a missing, edited, or mismatched approval, or when a request ID or thread is already recorded.
 
 If sign-in does not work through the tunnel, the route is decided again, with Tailscale HTTPS as the first alternative.

@@ -81,7 +81,7 @@ T3 Code pushes its run's code as its own GitHub App, from its own VM ([ADR 0019]
 
 - **Rework**: the contract is unchanged. The same run continues under the same approval.
 - **Contract change**: any edit a run is to use needs a new approval comment and a new run. In the pilot, both runs are redone on the new SHA.
-- **Failure**: a failed run is never resumed or retried automatically. An **execution reconciliation** comment records the branch, worktree, commits, processes still running, and anything that reached GitHub. The human owner confirms it, closes the run as not planned, and starts a new run if they want one.
+- **Failure**: a failed run is never resumed or retried automatically. An **execution reconciliation** comment records the branch, worktree, commits, processes still running, and anything that reached GitHub. Hermes drafts it from the tool's records and GitHub, marking what it cannot see as unknown. The human owner checks it on the worker's VM, confirms it, closes the run as not planned, and starts a new run if they want one.
 
 ### Closing
 
