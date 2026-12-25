@@ -24,7 +24,7 @@ The run uses **Auto**. If the **practice task** shows that Auto blocks builds, t
 1. **The human owner starts the run**: makes the fresh clone the contract requires, registers it as a T3 Code project with automatic worktree cleanup off, switches the push apps, and posts the start instruction on the run's issue.
 2. **Hermes checks** that an unedited `Approve <full SHA>` comment from `Greg-T8` matches the run's SHA, that the run is labeled `run:ready`, and that no request ID or thread is recorded on its issue. If any check fails, it refuses and says why.
 3. **Hermes posts a request ID** on the run's issue, for use as T3 Code's `clientRequestId`.
-4. **Hermes launches one thread** in a new worktree from the contract's base commit, on a `t3/` branch, with the model and reasoning effort set explicitly. The message holds only links to the contract at the approved SHA and to the run's issue, the branch prefix, the leading skill, and a note that Hermes reports for the worker.
+4. **Hermes launches one thread** in a new worktree from the contract's base commit, on a `t3/` branch, with the model and reasoning effort set explicitly. The message begins with `$implement-spec`, or `$implement` if the runs have switched, because that skill starts only from a user message and `$` is how T3 Code calls one. It names no other skill with `$`, because T3 Code starts only the last one natively. The rest holds only links to the contract at the approved SHA and to the run's issue, the branch prefix, and a note that Hermes reports for the worker.
 5. **Hermes posts the thread ID** and changes the label to `run:active`.
 
 If the launch reply is lost, Hermes looks the thread up by its request ID and never launches again. An empty result can mean the launch is still in progress, so Hermes then stops and tells the human owner on Telegram.
@@ -58,7 +58,7 @@ The private authenticated integration checks that [ADR 0005](../adr/0005-keep-co
 - [ ] **The key only forwards**: it cannot open a shell, run a command, or forward another port.
 - [ ] **Unneeded tools are denied**: Hermes is refused when it calls a T3 Code tool the handoff does not need.
 - [ ] **The firewall holds**: from the T3 Code VM, the Hermes VM, the Proxmox host, and the workstation are unreachable, and the internet works.
-- [ ] **The whole path works**: the practice task covers launch, lookup by request ID, a relayed question, a stop, a dropped and restored tunnel, and a full evidence capture.
+- [ ] **The whole path works**: the [practice task](workflow-skills.md#procedure) covers launch, lookup by request ID, and a full evidence capture in its normal run, then a relayed question, a dropped and restored tunnel, and a stop in a second launch.
 - [ ] **The gate refuses**: Hermes does not launch with a missing, edited, or mismatched approval, or when a request ID or thread is already recorded.
 
 If sign-in does not work through the tunnel, the route is decided again, with Tailscale HTTPS as the first alternative.
